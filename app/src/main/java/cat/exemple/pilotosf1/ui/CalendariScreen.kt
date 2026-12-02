@@ -6,7 +6,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import cat.exemple.pilotosf1.R
 
@@ -31,7 +33,7 @@ fun CalendariScreen(viewModel: PilotosViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Calendari 2026") },
+                title = { Text("Calendari 2026", fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { viewModel.tancarCalendari() }) {
                         Icon(
@@ -39,7 +41,12 @@ fun CalendariScreen(viewModel: PilotosViewModel) {
                             contentDescription = "Tornar"
                         )
                     }
-                }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color(0xFFE10600),
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White
+                )
             )
         }
     ) { innerPadding ->
