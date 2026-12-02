@@ -82,7 +82,7 @@ fun DetallScreen(
                     error = painterResource(R.drawable.ic_error_outline),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(1.2f)
+                        .aspectRatio(2f)
                         .background(Color.DarkGray),
                     contentScale = ContentScale.Fit
                 )

@@ -30,15 +30,12 @@ fun PilotosApp() {
         colorScheme = if (modeFosc) darkColorScheme() else lightColorScheme()
     ) {
         Surface(modifier = Modifier.fillMaxSize()) {
-
-            val pilotoSeleccionat = viewModel.pilotos.firstOrNull { it.numero == viewModel.numeroDetall }
-
             if (viewModel.configuracioOberta) {
                 ConfiguracioScreen(viewModel = viewModel)
-            } else if (pilotoSeleccionat == null) {
-                PilotosScreen(viewModel = viewModel)
+            } else if (viewModel.calendariObert) {
+                CalendariScreen(viewModel = viewModel)
             } else {
-                DetallScreen(piloto = pilotoSeleccionat, viewModel = viewModel)
+                PilotosAdaptativaApp(viewModel)
             }
         }
     }

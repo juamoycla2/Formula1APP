@@ -11,7 +11,9 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.room.Room
 import cat.exemple.pilotosf1.data.F1ApiService
+import cat.exemple.pilotosf1.data.PilotosDatabase
 import cat.exemple.pilotosf1.model.Piloto
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
@@ -22,6 +24,14 @@ private val Context.configuracioDataStore by preferencesDataStore(name = "config
 private val CLAU_TEMA = stringPreferencesKey("tema")
 
 class PilotosViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val database = Room.databaseBuilder(
+        application,
+        PilotosDatabase::class.java,
+        "pilotos.db"
+    ).build()
+
+    private val pilotoDao = database.pilotoDao()
 
     var pilotos by mutableStateOf(emptyList<Piloto>())
         private set
@@ -44,6 +54,8 @@ class PilotosViewModel(application: Application) : AndroidViewModel(application)
     var configuracioOberta by mutableStateOf(false)
         private set
 
+    var calendariObert by mutableStateOf(false)
+        private set
 
     private var iniciat = false
     private val api = F1ApiService()
@@ -51,31 +63,59 @@ class PilotosViewModel(application: Application) : AndroidViewModel(application)
     fun iniciar() {
         if (iniciat) return
         iniciat = true
-        carregarPilotos()
+        carregarPilotsGuardats()
         carregarTema()
+    }
+
+    fun carregarPilotsGuardats() {
+        viewModelScope.launch {
+            carregant = true
+            missatgeError = null
+            try {
+                pilotos = pilotoDao.llegirTots()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                missatgeError = "No s'han pogut llegir els pilotos desats"
+            } finally {
+                carregant = false
+            }
+        }
+    }
+
+    fun actualitzarPilots() {
+        viewModelScope.launch {
+            carregant = pilotos.isEmpty()
+            missatgeError = null
+            try {
+                val favoritsGuardats = pilotoDao.llegirTots()
+                    .filter { it.esFavorito }
+                    .map { it.numero }
+
+                val resposta = api.getPilotos()
+                check(resposta.isNotEmpty())
+
+                val pilotosActualitzats = resposta.map { piloto ->
+                    piloto.copy(esFavorito = piloto.numero in favoritsGuardats)
+                }
+
+                pilotoDao.guardarTots(pilotosActualitzats)
+                pilotos = pilotoDao.llegirTots()
+
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (pilotos.isEmpty()) missatgeError = "No s'han pogut carregar els pilotos."
+            } finally {
+                carregant = false
+            }
+        }
     }
 
     private fun carregarTema() {
         viewModelScope.launch {
             val preferencies = getApplication<Application>().configuracioDataStore.data.first()
             tema = preferencies[CLAU_TEMA] ?: "SISTEMA"
-        }
-    }
-
-    fun carregarPilotos() {
-        viewModelScope.launch {
-            carregant = true
-            missatgeError = null
-            try {
-                pilotos = api.getPilotos()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.e("PilotosF1", "No s'han pogut carregar els pilotos", e)
-                missatgeError = "No s'han pogut carregar els pilotos."
-            } finally {
-                carregant = false
-            }
         }
     }
 
@@ -92,13 +132,14 @@ class PilotosViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun canviarFavorit(numero: Int) {
-        pilotos = pilotos.map { piloto ->
-            if (piloto.numero == numero) {
-                piloto.copy(esFavorito = !piloto.esFavorito)
-            } else {
-                piloto
-            }
+        val piloto = pilotos.firstOrNull { it.numero == numero } ?: return
+        val nouFavorit = !piloto.esFavorito
+
+        pilotos = pilotos.map {
+            if (it.numero == numero) it.copy(esFavorito = nouFavorit) else it
         }
+
+        viewModelScope.launch { pilotoDao.definirFavorit(numero, nouFavorit) }
     }
 
     fun canviarTema(nouTema: String) {
@@ -116,5 +157,13 @@ class PilotosViewModel(application: Application) : AndroidViewModel(application)
 
     fun tancarConfiguracio() {
         configuracioOberta = false
+    }
+
+    fun obrirCalendari() {
+        calendariObert = true
+    }
+
+    fun tancarCalendari() {
+        calendariObert = false
     }
 }

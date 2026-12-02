@@ -35,12 +35,18 @@ fun PilotosScreen(
                 title = { Text("Pilotos F1", fontWeight = FontWeight.Bold, color = Color.White) },
                 actions = {
                     IconButton(
-                        onClick = { viewModel.carregarPilotos() },
+                        onClick = { viewModel.actualitzarPilots() },
                         enabled = !isLoading
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_refresh),
                             contentDescription = "Actualitzar pilotos"
+                        )
+                    }
+                    IconButton(onClick = { viewModel.obrirCalendari() }) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_calendar),
+                            contentDescription = "Calendari"
                         )
                     }
                     IconButton(onClick = { viewModel.canviarFiltre() }) {
@@ -85,7 +91,7 @@ fun PilotosScreen(
                 ) {
                     Text(missatgeError)
                     Spacer(modifier = Modifier.height(16.dp))
-                    Button(onClick = { viewModel.carregarPilotos() }) {
+                    Button(onClick = { viewModel.actualitzarPilots() }) {
                         Text("Reintentar")
                     }
                 }
