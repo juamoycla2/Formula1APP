@@ -3,7 +3,6 @@ package cat.exemple.pilotosf1.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-// Dades del piloto
 
 @Entity(tableName = "pilots")
 data class Piloto(

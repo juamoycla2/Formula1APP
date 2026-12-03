@@ -19,7 +19,6 @@ import cat.exemple.pilotosf1.model.Piloto
 import coil.compose.AsyncImage
 import androidx.compose.foundation.clickable
 
-// Una tajeta de la llista
 @Composable
 fun PilotoItem(
     piloto: Piloto,

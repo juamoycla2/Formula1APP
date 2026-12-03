@@ -10,7 +10,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import cat.exemple.pilotosf1.R
 
-// Elecció del tema
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ConfiguracioScreen(

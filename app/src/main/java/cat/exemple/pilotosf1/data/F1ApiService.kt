@@ -7,7 +7,6 @@ import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
 import org.json.JSONArray
 
-// Demana dades a la API y els parseja
 class F1ApiService {
     private val client = HttpClient(Android) {
         expectSuccess = true

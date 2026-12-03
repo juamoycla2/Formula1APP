@@ -13,7 +13,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.painterResource
 import cat.exemple.pilotosf1.R
 
-// Llista amb carga error i botons
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PilotosScreen(

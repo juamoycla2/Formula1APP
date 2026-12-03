@@ -19,7 +19,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-// Guarda l'estat i la llògica
 private val Context.configuracioDataStore by preferencesDataStore(name = "configuracio")
 private val CLAU_TEMA = stringPreferencesKey("tema")
 

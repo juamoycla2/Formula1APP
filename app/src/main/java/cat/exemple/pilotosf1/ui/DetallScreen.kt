@@ -18,7 +18,6 @@ import cat.exemple.pilotosf1.R
 import cat.exemple.pilotosf1.model.Piloto
 import coil.compose.AsyncImage
 
-// La ficha de un piloto
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetallScreen(
@@ -74,7 +73,6 @@ fun DetallScreen(
                     .padding(innerPadding)
                     .verticalScroll(rememberScrollState())
             ) {
-                // Foto gran
                 AsyncImage(
                     model = piloto.foto,
                     contentDescription = "Foto de ${piloto.nom}",
@@ -87,7 +85,6 @@ fun DetallScreen(
                     contentScale = ContentScale.Fit
                 )
 
-                // Textos
                 Column(
                     modifier = Modifier.padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)

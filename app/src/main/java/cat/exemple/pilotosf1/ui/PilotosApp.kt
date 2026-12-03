@@ -11,7 +11,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-// Decideix que pantalla es veu i aplica el tema
 @Composable
 fun PilotosApp() {
     val viewModel: PilotosViewModel = viewModel()
